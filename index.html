@@ -2566,6 +2566,184 @@ idx=(idx+1)%lines.length;
 
 }
 </script>
+
+
+
+	  
+<!-- MARUFTECH LOGIN & REGISTRATION -->
+
+<section id="authSection" class="page">
+
+  <h2>MarufTech Account</h2>
+
+  <!-- Registration -->
+  <div id="registerBox">
+    <h3>Create Account</h3>
+
+    <input id="regName" type="text"
+      placeholder="Your Name">
+
+    <input id="regEmail" type="email"
+      placeholder="Your Email">
+
+    <input id="regPassword" type="password"
+      placeholder="Create Password">
+
+    <button onclick="registerUser()">
+      Register
+    </button>
+
+    <p>
+      Already have an account?
+      <button onclick="showLogin()">Login</button>
+    </p>
+  </div>
+
+  <!-- Login -->
+  <div id="loginBox" style="display:none;">
+
+    <h3>Login</h3>
+
+    <input id="loginEmail" type="email"
+      placeholder="Your Email">
+
+    <input id="loginPassword" type="password"
+      placeholder="Your Password">
+
+    <button onclick="loginUser()">
+      Login
+    </button>
+
+    <p>
+      New user?
+      <button onclick="showRegister()">Register</button>
+    </p>
+
+  </div>
+
+  <p id="authMessage"></p>
+
+</section>
+
+
+<!-- MARUFTECH FIREBASE CONNECTION -->
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "AIzaSyBWvmuF8KSsgH6UN1mgt-VzSo3JIpUMrbs",
+    authDomain: "marutech-da2d3.firebaseapp.com",
+    projectId: "marutech-da2d3",
+    storageBucket: "marutech-da2d3.firebasestorage.app",
+    messagingSenderId: "793322345496",
+    appId: "1:793322345496:web:130056c2190d13e26ddf6d"
+  };
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Show message
+function showMessage(msg) {
+  document.getElementById("authMessage").innerText = msg;
+}
+
+// Registration form
+window.showRegister = function() {
+  document.getElementById("registerBox").style.display = "block";
+  document.getElementById("loginBox").style.display = "none";
+};
+
+// Login form
+window.showLogin = function() {
+  document.getElementById("registerBox").style.display = "none";
+  document.getElementById("loginBox").style.display = "block";
+};
+
+// USER REGISTRATION
+window.registerUser = async function() {
+
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+
+  if (!name || !email || !password) {
+    showMessage("Please fill all fields.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password must be at least 6 characters.");
+    return;
+  }
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await setDoc(doc(db, "users", result.user.uid), {
+      name: name,
+      email: email,
+      uid: result.user.uid,
+      createdAt: new Date().toISOString()
+    });
+
+    showMessage("Registration successful!");
+    window.showLogin();
+
+  } catch (error) {
+    showMessage(error.message);
+  }
+};
+
+// USER LOGIN
+window.loginUser = async function() {
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    showMessage("Enter email and password.");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage("Login successful!");
+
+  } catch (error) {
+    showMessage(error.message);
+  }
+};
+
+// USER LOGOUT
+window.logoutUser = async function() {
+  try {
+    await signOut(auth);
+    showMessage("Logout successful!");
+  } catch (error) {
+    showMessage(error.message);
+  }
+};
+
+</script>	  
 </body>
 </html>
 
