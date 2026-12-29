@@ -1355,6 +1355,132 @@ border-radius:20px;
     display:block;
 }
 
+/* ===== MARUFTECH PREMIUM AUTH DESIGN ===== */
+
+#authSection {
+    width: 90%;
+    max-width: 520px;
+    margin: 50px auto;
+    padding: 35px;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.96);
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.13);
+}
+
+.auth-box h3 {
+    font-size: 29px;
+    color: #1554b8;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.auth-box label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    color: #334155;
+    margin: 16px 0 7px;
+}
+
+.auth-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 1.5px solid #dbe3ef;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    background: #f8fafc;
+    transition: 0.3s;
+}
+
+.auth-box input:focus {
+    border-color: #2478ed;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(36,120,237,0.10);
+}
+
+/* PASSWORD EYE */
+
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrap input {
+    padding-right: 55px;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 19px;
+    padding: 8px;
+}
+
+/* MAIN BUTTON */
+
+.auth-submit {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#087cf0,#173cba);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(8,124,240,0.25);
+}
+
+/* LOGIN SWITCH */
+
+.auth-switch {
+    margin-top: 24px;
+    color: #64748b;
+}
+
+.auth-switch button {
+    border: none;
+    background: transparent;
+    color: #087cf0;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+    #authSection {
+        width: 94%;
+        padding: 23px;
+        margin: 25px auto;
+    }
+
+    .auth-box h3 {
+        font-size: 25px;
+    }
+}
+
+	  
 
 </style>
 
@@ -2577,63 +2703,93 @@ idx=(idx+1)%lines.length;
 	  
 <!-- MARUFTECH LOGIN & REGISTRATION -->
 
-<section id="authSection" class="page active">
 
-  <h2>MarufTech Account</h2>
 
-  <!-- Registration -->
-  <div id="registerBox">
-    <h3>Create Account</h3>
+<!-- PROFESSIONAL REGISTRATION -->
 
+<div id="registerBox" class="auth-box">
+
+    <h3>Create Your Account</h3>
+    <p class="auth-subtitle">
+        Join MarufTech Academic Platform
+    </p>
+
+    <label>Full Name</label>
     <input id="regName" type="text"
-      placeholder="Your Name">
+        placeholder="Enter your full name"
+        autocomplete="name">
 
+    <label>Email Address</label>
     <input id="regEmail" type="email"
-      placeholder="Your Email">
+        placeholder="Enter your email"
+        autocomplete="email">
 
-    <input id="regPassword" type="password"
-      placeholder="Create Password">
+    <label>Create Password</label>
+    <div class="password-wrap">
+        <input id="regPassword" type="password"
+            placeholder="Create password"
+            autocomplete="new-password">
+        <button type="button"
+            class="eye-btn"
+            onclick="togglePassword('regPassword',this)"
+            aria-label="Show password"></button>
+    </div>
 
-    <button onclick="registerUser()">
-      Register
+    <label>Confirm Password</label>
+    <div class="password-wrap">
+        <input id="confirmPassword" type="password"
+            placeholder="Confirm your password"
+            autocomplete="new-password">
+        <button type="button"
+            class="eye-btn"
+            onclick="togglePassword('confirmPassword',this)"
+            aria-label="Show confirm password">️</button>
+    </div>
+
+    <button class="auth-submit" type="button"
+        onclick="registerUser()">
+        Create Account
     </button>
 
-    <p>
-      Already have an account?
-      <button onclick="showLogin()">Login</button>
-    </p>
-  </div>
-
-  <!-- Login -->
-  <div id="loginBox" style="display:none;">
-
-    <h3>Login</h3>
-
-    <input id="loginEmail" type="email"
-      placeholder="Your Email">
-
-    <input id="loginPassword" type="password"
-      placeholder="Your Password">
-
-    <button onclick="loginUser()">
-      Login
-    </button>
-
-    <p>
-      New user?
-      <button onclick="showRegister()">Register</button>
+    <p class="auth-switch">
+        Already have an account?
+        <button type="button" onclick="showLogin()">
+            Login
+        </button>
     </p>
 
-  </div>
+</div>
 
-  <p id="authMessage"></p>
 
-</section>
 
+
+
+
+
+	  
 
 <!-- MARUFTECH FIREBASE CONNECTION -->
 
 <script type="module">
+	// PASSWORD SHOW / HIDE
+
+window.togglePassword = function(inputId, button) {
+
+    const passwordInput = document.getElementById(inputId);
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        button.innerText = "🙈";
+        button.setAttribute("aria-label", "Hide password");
+    } else {
+        passwordInput.type = "password";
+        button.innerText = "👁️";
+        button.setAttribute("aria-label", "Show password");
+    }
+};
+
+
+	
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
@@ -2682,42 +2838,58 @@ window.showLogin = function() {
 };
 
 // USER REGISTRATION
+
+
 window.registerUser = async function() {
 
-  const name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
 
-  if (!name || !email || !password) {
-    showMessage("Please fill all fields.");
-    return;
-  }
+    if (!name || !email || !password || !confirm) {
+        showMessage("Please fill all fields.");
+        return;
+    }
 
-  if (password.length < 6) {
-    showMessage("Password must be at least 6 characters.");
-    return;
-  }
+    if (password.length < 6) {
+        showMessage("Password must be at least 6 characters.");
+        return;
+    }
 
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
+    if (password !== confirm) {
+        showMessage("Passwords do not match!");
+        return;
+    }
 
-    await setDoc(doc(db, "users", result.user.uid), {
-      name: name,
-      email: email,
-      uid: result.user.uid,
-      createdAt: new Date().toISOString()
-    });
+    try {
 
-    showMessage("Registration successful!");
-    window.showLogin();
+        const result = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
 
-  } catch (error) {
-    showMessage(error.message);
-  }
+        await setDoc(doc(db, "users", result.user.uid), {
+            name: name,
+            email: email,
+            uid: result.user.uid,
+            createdAt: new Date().toISOString()
+        });
+
+        showMessage("Registration successful!");
+
+        window.showLogin();
+
+    } catch (error) {
+
+        showMessage("Firebase: " + error.message);
+
+    }
 };
 
+
+
+
+	
 // USER LOGIN
 window.loginUser = async function() {
 
