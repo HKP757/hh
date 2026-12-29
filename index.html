@@ -1416,6 +1416,9 @@ border-radius:20px;
 <li onclick="showPage('pyq')">PYQ</li>
     <li onclick="showPage('syllabus')">Syllabus</li>
     <li onclick="showPage('notice')">Notice HKP</li>
+	  <li onclick="showPage('authSection')">
+  Login / Register
+</li>
   </ul>
 </nav>
 
@@ -2418,29 +2421,31 @@ function toggleMenu(){
 
 // ================= NAVIGATION =================
 
+
+
+
 function showPage(id){
 
-    // section show
     document.querySelectorAll(".page").forEach(function(page){
-        page.classList.add("active");
+        page.classList.remove("active");
     });
 
-    // Target section
-    const target=document.getElementById(id);
+    const target = document.getElementById(id);
 
     if(target){
+        target.classList.add("active");
 
         target.scrollIntoView({
             behavior:"smooth",
             block:"start"
         });
-
     }
 
-    // Close Menu
     document.getElementById("menu").classList.remove("show");
-
 }
+
+
+	
 
 // ================= HOME =================
 
@@ -2572,7 +2577,7 @@ idx=(idx+1)%lines.length;
 	  
 <!-- MARUFTECH LOGIN & REGISTRATION -->
 
-<section id="authSection" class="page">
+<section id="authSection" class="page active">
 
   <h2>MarufTech Account</h2>
 
